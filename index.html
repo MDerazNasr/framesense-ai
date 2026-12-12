@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameSense website</title>
+<meta name="claude:search" content="Marketing website for FrameSense, an AI tool that predicts video engagement before publishing. The hero is an interactive editing timeline: drag the playhead through a sample 30-second ad to see predicted audience retention, flagged drop-off moments and suggested fixes. Bold cobalt and coral design with features, how it works, pricing, about, blog and footer. Similar to a SaaS landing page or product homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1030);--ink:light-dark(#0d1233,#eef0ff);--mute:light-dark(#4f5677,#a9afd6);--sky:light-dark(#e4e9ff,#151d52);--line:light-dark(#d3daf7,#2a3470);--cob:light-dark(#2140ff,#1d33d6);--deep:#0b1240;--coral:#ff5b3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.4vw,52px)}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Archivo,sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit}
+.btn.solid{background:var(--coral);border-color:var(--coral);color:#1a0905}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{background:var(--cob);color:#fff;padding-top:20px}
+nav{display:flex;align-items:center;gap:28px;max-width:1240px;margin:0 auto 56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;font-size:21px;text-decoration:none}
+.logo svg{width:28px;height:28px}
+nav .links{display:flex;gap:24px;margin-left:auto}
+nav .links a{text-decoration:none;font-weight:500;opacity:.88}
+nav .links a:hover{opacity:1;text-decoration:underline}
+nav .btn{min-height:44px}
+@media(max-width:860px){nav .links{display:none}nav .login{display:none}nav .btn{margin-left:auto}}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+#hero h1{font-size:clamp(36px,4.4vw,58px);font-stretch:112%;line-height:1}
+#hero .lede{font-size:clamp(17px,1.6vw,19px);max-width:34em;opacity:.92;margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.mon{background:#070b2a;border-radius:18px;padding:12px;box-shadow:0 30px 60px -20px #030620}
+.mon .bar{display:flex;justify-content:space-between;gap:12px;color:#aab3ff;font-size:13px;padding:2px 6px 10px;font-variant-numeric:tabular-nums}
+.mon .bar b{color:#fff;font-weight:600}
+.scr{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.scr svg{display:block;width:100%;height:100%}
+.scr::after{content:"";position:absolute;inset:7%;border:1px solid #ffffff38;border-radius:2px;pointer-events:none}
+</style>
+<header id="hero" class="band">
+  <nav aria-label="Main">
+    <a class="logo" href="#hero" aria-label="FrameSense home">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 9V2h7M19 2h7v7M26 19v7h-7M9 26H2v-7"/><circle cx="14" cy="14" r="4" fill="#ff5b3a" stroke="none"/></svg>
+      FrameSense
+    </a>
+    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#blog">Blog</a></div>
+    <a class="login" href="#pricing" style="text-decoration:none;font-weight:600">Log in</a>
+    <a class="btn solid" href="#start">Start free trial</a>
+  </nav>
+
+  <div class="top">
+    <div>
+      <h1>See where viewers will leave your video, before you publish it.</h1>
+      <p class="lede">FrameSense watches your draft cut frame by frame and predicts watch time, drop-off points, click-through and conversion. Then it tells you what to change.</p>
+      <div class="ctas"><a class="btn solid" href="#start">Analyze a video free</a><a class="btn" href="#demo">Try the timeline below</a></div>
+    </div>
+    <div class="mon" aria-label="Preview monitor showing the current shot">
+      <div class="bar"><span>Draft_v3_30s.mp4</span><span><b id="shotName">Hands-on demo</b></span><span id="tcTop">00:12:00</span></div>
+      <div class="scr">
+        <svg id="frame" viewBox="0 0 1600 900" role="img" aria-label="Current frame of the sample ad">
+          <defs>
+            <linearGradient id="canG" x1="0" x2="1"><stop offset="0" stop-color="#ff8a4d"/><stop offset=".55" stop-color="#ff5b2a"/><stop offset="1" stop-color="#c63a12"/></linearGradient>
+            <linearGradient id="lid" x1="0" x2="1"><stop offset="0" stop-color="#f1f3f9"/><stop offset="1" stop-color="#9ea5b8"/></linearGradient>
+            <symbol id="can" viewBox="0 0 240 480">
+              <rect x="6" y="30" width="228" height="430" rx="34" fill="url(#canG)"/>
+              <rect x="38" y="60" width="26" height="370" rx="13" fill="#fff" opacity=".32"/>
+              <rect x="6" y="190" width="228" height="120" fill="#fff8f2"/>
+              <text x="120" y="268" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="64" fill="#c63a12" style="font-stretch:125%">ZEST</text>
+              <ellipse cx="120" cy="32" rx="114" ry="26" fill="url(#lid)"/>
+              <ellipse cx="120" cy="30" rx="70" ry="13" fill="#7d8397"/>
+            </symbol>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a39b"/><stop offset="1" stop-color="#07545e"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ccd4"/><stop offset="1" stop-color="#eceef0"/></linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc0b3"/><stop offset="1" stop-color="#ff8a78"/></linearGradient>
+            <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3355ff"/><stop offset="1" stop-color="#1426b8"/></linearGradient>
+          </defs>
+          <g data-s="0">
+            <rect width="1600" height="900" fill="url(#g1)"/>
+            <circle cx="800" cy="450" r="330" fill="#ffffff" opacity=".08"/>
+            <ellipse cx="800" cy="790" rx="230" ry="34" fill="#033a40" opacity=".55"/>
+            <use href="#can" x="680" y="250" width="240" height="540" transform="rotate(-8 800 520)"/>
+            <g fill="#bff6ee" opacity=".85"><circle cx="560" cy="300" r="22"/><circle cx="1050" cy="250" r="14"/><circle cx="1110" cy="420" r="28"/><circle cx="500" cy="560" r="12"/><circle cx="1000" cy="640" r="18"/></g>
+          </g>
+          <g data-s="1">
+            <rect width="1600" height="900" fill="url(#g2)"/>
+            <circle cx="1180" cy="250" r="70" fill="#f6f2e6"/>
+            <path d="M0 560 C300 470 520 520 760 480 S1250 420 1600 500 V900H0Z" fill="#a9b3ad"/>
+            <path d="M0 650 C260 600 600 640 900 590 S1380 560 1600 620 V900H0Z" fill="#8b9892"/>
+            <path d="M0 760 C340 720 700 750 1000 710 S1420 700 1600 730 V900H0Z" fill="#6c7a74"/>
+          </g>
+          <g data-s="2">
+            <rect width="1600" height="900" fill="url(#g3)"/>
+            <rect y="700" width="1600" height="200" fill="#7a3b35"/>
+            <rect y="700" width="1600" height="14" fill="#9c524a"/>
+            <path d="M560 900 C560 640 640 520 800 520 S1040 640 1040 900Z" fill="#2a1f4f"/>
+            <circle cx="800" cy="390" r="110" fill="#8a5a44"/>
+            <path d="M700 330 C720 250 880 250 900 330 C860 300 740 300 700 330Z" fill="#1d1533"/>
+            <use href="#can" x="880" y="520" width="120" height="240"/>
+            <rect x="830" y="680" width="80" height="60" rx="28" fill="#8a5a44"/>
+            <ellipse cx="940" cy="770" rx="70" ry="10" fill="#4f2420" opacity=".6"/>
+          </g>
+          <g data-s="3">
+            <rect width="1600" height="900" fill="#111a4d"/>
+            <use href="#can" x="900" y="200" width="240" height="540"/>
+            <g font-family="Archivo,sans-serif" font-weight="800" font-size="62" fill="#fff" style="font-stretch:115%">
+              <text x="200" y="330">Zero sugar</text><text x="200" y="460">Real citrus</text><text x="200" y="590">330 mL</text>
+            </g>
+            <g fill="none" stroke="#ff5b3a" stroke-width="5" stroke-dasharray="18 10">
+              <rect x="880" y="200" width="280" height="560"/><rect x="180" y="270" width="380" height="350"/>
+            </g>
+            <g font-family="Archivo,sans-serif" font-size="30" font-weight="700" fill="#ff5b3a">
+              <text x="880" y="186">product 0.98</text><text x="180" y="256">on-screen text 0.95</text>
+            </g>
+          </g>
+          <g data-s="4">
+            <rect width="1600" height="900" fill="url(#g5)"/>
+            <use href="#can" x="300" y="170" width="260" height="580" transform="rotate(6 430 460)"/>
+            <text x="700" y="420" font-family="Archivo,sans-serif" font-weight="900" font-size="150" fill="#fff" style="font-stretch:125%">ZEST</text>
+            <text x="706" y="500" font-family="Archivo,sans-serif" font-size="44" fill="#d6dcff">Sparkling citrus, nothing else.</text>
+            <rect x="706" y="560" width="330" height="96" rx="48" fill="#fff"/>
+            <text x="871" y="622" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="40" fill="#1426b8">Shop now</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <style>
+  #demo{max-width:1240px;margin:clamp(32px,4vw,56px) auto 0;background:var(--deep);border-radius:20px;padding:clamp(16px,2.4vw,28px);color:#fff}
+  .dhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:16px}
+  .dhead h2{font-size:clamp(20px,2vw,24px);font-stretch:110%}
+  .dhead .tools{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap}
+  .tbtn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #3a47a8;background:#141d5c;color:#fff;font:600 15px Archivo,sans-serif;cursor:pointer}
+  .tbtn[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+  .trk{position:relative;user-select:none;touch-action:pan-y}
+  #curve{display:block;width:100%;height:190px}
+  .strip{display:flex;height:58px;border-radius:8px;overflow:hidden;margin-top:6px;gap:2px}
+  .strip div{display:flex;align-items:flex-end;padding:6px 8px;font-size:13px;font-weight:600;color:#fff;text-shadow:0 1px 2px #0008;white-space:nowrap;overflow:hidden}
+  #scrub{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+  #ph{position:absolute;top:18px;bottom:0;width:2px;background:#fff;pointer-events:none;transform:translateX(-1px)}
+  #ph::before{content:"";position:absolute;top:-8px;left:-6px;border:7px solid transparent;border-top:9px solid #fff}
+  .trk:has(#scrub:focus-visible){outline:3px solid var(--coral);outline-offset:6px;border-radius:8px}
+  .read{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px 32px;margin-top:20px;align-items:start}
+  .read .tc{font-size:clamp(28px,3.4vw,40px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+  .read small{display:block;color:#aab3ff;font-size:13px;margin-bottom:6px}
+  .read .pct{font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  #note{font-size:16px;line-height:1.5;max-width:52ch}
+  #note .fix{display:block;color:#ffb3a3;margin-top:4px}
+  @media(max-width:640px){.read{grid-template-columns:auto auto}.read .nt{grid-column:1/-1}}
+  .sample{font-size:13px;color:#8f99e6;margin:14px 0 0}
+  </style>
+  <section id="demo" aria-labelledby="dh">
+    <div class="dhead">
+      <h2 id="dh">Predicted audience retention</h2>
+      <div class="tools">
+        <button class="tbtn" id="play" type="button" aria-pressed="false">Play</button>
+        <button class="tbtn" id="fixBtn" type="button" aria-pressed="false">Apply 3 suggestions</button>
+      </div>
+    </div>
+    <div class="trk">
+      <svg id="curve" aria-hidden="true"></svg>
+      <div class="strip" id="strip"></div>
+      <div id="ph"></div>
+      <input id="scrub" type="range" min="0" max="30" step="0.04" value="12" aria-label="Scrub through the video timeline">
+    </div>
+    <div class="read" aria-live="polite">
+      <div><small>Timecode</small><span class="tc" id="tc">00:12:00</span></div>
+      <div><small>Viewers still watching</small><span class="pct" id="pct">60%</span></div>
+      <div class="nt"><small id="shotLbl">Shot 3 of 5</small><div id="note"></div></div>
+    </div>
+    <p class="sample">Sample analysis of a 30-second draft ad for an invented drink brand. Drag the playhead, or use the arrow keys.</p>
+  </section>
+</header>
+
+<style>
+#stats{padding-block:clamp(36px,5vw,64px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats div{border-left:3px solid var(--cob);padding-left:18px}
+.stats b{display:block;font-size:clamp(36px,4.6vw,60px);font-weight:800;font-stretch:115%;line-height:1;color:var(--cob)}
+:root[data-theme=dark] .stats b{color:#8fa0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stats b{color:#8fa0ff}}
+.stats span{color:var(--mute)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="stats" class="band" aria-label="FrameSense in numbers">
+  <div class="in stats">
+    <div><b>2.5M+</b><span>videos analyzed</span></div>
+    <div><b>92%</b><span>prediction accuracy</span></div>
+    <div><b>47%</b><span>average lift in engagement</span></div>
+    <div><b>1,200+</b><span>marketing teams</span></div>
+  </div>
+</section>
+
+<style>
+#features{background:var(--sky)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.shead p{color:var(--mute);font-size:18px;margin:0;max-width:36em}
+@media(max-width:760px){.shead{grid-template-columns:minmax(0,1fr)}}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.f{background:var(--bg);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.f.wide{grid-column:span 2}
+.f h3{font-size:22px;font-stretch:110%;margin-top:6px}
+.f p{margin:0;color:var(--mute)}
+.viz{height:150px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+.viz svg{width:100%;height:100%}
+.f.wide .viz{height:190px}
+.f.full{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:center}.f.full .viz{grid-row:1/4}
+@media(max-width:620px){.f.full{display:flex}}
+.viz pre{margin:0;font:13px/1.55 ui-monospace,Menlo,monospace;color:var(--ink);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:center}
+.chips span{background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.chips span:first-child{border-color:var(--coral)}
+@media(max-width:960px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.fgrid{grid-template-columns:minmax(0,1fr)}.f.wide{grid-column:auto}}
+</style>
+<section id="features" class="band">
+  <div class="in">
+    <div class="shead">
+      <h2>One read of your cut, six ways to make it better.</h2>
+      <p>FrameSense combines computer vision with engagement models trained on millions of videos, so every answer points to a moment in your edit.</p>
+    </div>
+    <div class="fgrid">
+      <article class="f wide">
+        <div class="viz"><svg viewBox="0 0 600 160" preserveAspectRatio="none" fill="none">
+          <path d="M0 10 C80 14 140 20 200 40 S300 95 360 100 S500 112 600 120" stroke="var(--cob)" stroke-width="4"/>
+          <path d="M0 10 C80 14 140 20 200 40 S300 95 360 100 S500 112 600 120 V160H0Z" fill="var(--cob)" opacity=".14"/>
+          <circle cx="262" cy="74" r="9" fill="#ff5b3a"/>
+        </svg></div>
+        <h3>Engagement prediction</h3>
+        <p>Forecast watch time, drop-off points and overall engagement, second by second, before the video goes live.</p>
+      </article>
+      <article class="f">
+        <div class="viz chips"><span>Trim 0:04 to 0:11</span><span>Move CTA to 0:08</span><span>Add captions</span><span>Faster first cut</span></div>
+        <h3>Optimization suggestions</h3>
+        <p>Specific edits to pacing, visuals and calls to action, each tied to a timecode.</p>
+      </article>
+      <article class="f">
+        <div class="viz"><svg viewBox="0 0 220 124" fill="none">
+          <rect x="1" y="1" width="218" height="122" rx="6" fill="var(--bg)"/>
+          <rect x="128" y="22" width="44" height="84" rx="8" fill="#ff7a3d"/>
+          <rect x="24" y="34" width="72" height="9" rx="4" fill="var(--ink)"/><rect x="24" y="52" width="56" height="9" rx="4" fill="var(--ink)"/>
+          <g stroke="#ff5b3a" stroke-width="2" stroke-dasharray="5 3"><rect x="120" y="14" width="60" height="100"/><rect x="16" y="26" width="90" height="44"/></g>
+        </svg></div>
+        <h3>Visual element detection</h3>
+        <p>Finds key moments, objects, faces, text overlays and recurring visual patterns.</p>
+      </article>
+      <article class="f">
+        <div class="viz"><svg viewBox="0 0 220 120" fill="none">
+          <path d="M0 10 C60 16 90 50 140 70 S200 88 220 92" stroke="var(--mute)" stroke-width="3" stroke-dasharray="6 5"/>
+          <path d="M0 10 C60 12 100 24 150 34 S200 42 220 44" stroke="var(--cob)" stroke-width="4"/>
+          <text x="196" y="36" font-size="16" font-weight="800" fill="var(--cob)" font-family="Archivo">B</text>
+          <text x="196" y="84" font-size="16" font-weight="800" fill="var(--mute)" font-family="Archivo">A</text>
+        </svg></div>
+        <h3>A/B testing insights</h3>
+        <p>Compare variations of the same video and see which one holds viewers longer.</p>
+      </article>
+      <article class="f">
+        <div class="viz"><svg viewBox="0 0 240 120" fill="none" stroke="var(--cob)" stroke-width="3" font-family="Archivo" font-size="12" font-weight="600">
+          <rect x="6" y="28" width="112" height="63" rx="5"/><rect x="134" y="8" width="50" height="89" rx="5"/><rect x="196" y="38" width="40" height="40" rx="5"/>
+          <g fill="var(--ink)" stroke="none"><text x="62" y="114" text-anchor="middle">YouTube</text><text x="159" y="114" text-anchor="middle">TikTok</text><text x="216" y="114" text-anchor="middle">Instagram</text></g>
+        </svg></div>
+        <h3>Multi-platform analysis</h3>
+        <p>Separate predictions for YouTube, Instagram, TikTok and more, by format and audience.</p>
+      </article>
+      <article class="f full">
+        <div class="viz"><pre>POST /v1/analyses
+{
+  "video_url": "https://…/draft.mp4",
+  "platforms": ["tiktok", "youtube"],
+  "webhook": "https://you.com/hook"
+}</pre></div>
+        <h3>API and integrations</h3>
+        <p>Plug FrameSense into your marketing stack with a REST API and webhooks.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.ruler{height:28px;margin-top:clamp(32px,4vw,48px);background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 24px) bottom/100% 10px no-repeat;border-bottom:2px solid var(--line)}
+.clip{border-radius:10px;padding:18px 18px 22px;color:#fff;min-height:220px;display:flex;flex-direction:column;gap:8px}
+.clip:nth-child(1){background:#5a6cff}.clip:nth-child(2){background:#3a52ff}.clip:nth-child(3){background:#2140ff}.clip:nth-child(4){background:var(--coral);color:#1a0905}
+.clip i{font-style:normal;font-weight:800;font-size:40px;font-stretch:125%;line-height:1;opacity:.55}
+.clip h3{font-size:21px;font-stretch:110%}
+.clip p{margin:0;font-size:15px;opacity:.92}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}.clip{min-height:0}}
+</style>
+<section id="how" class="band">
+  <div class="in">
+    <div class="shead">
+      <h2>From draft cut to confident publish in minutes.</h2>
+      <p>Upload a file or paste a link. Analysis usually finishes before your coffee does.</p>
+    </div>
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="steps">
+      <div class="clip"><i>1</i><h3>Upload your video</h3><p>Drop in a draft, or link it from YouTube, Vimeo or your CDN.</p></div>
+      <div class="clip"><i>2</i><h3>AI analysis</h3><p>Computer vision models read the visuals, pacing, audio and engagement signals.</p></div>
+      <div class="clip"><i>3</i><h3>Get predictions</h3><p>Watch time, drop-off points and engagement, mapped to every second.</p></div>
+      <div class="clip"><i>4</i><h3>Optimize and publish</h3><p>Apply the suggestions, compare variations and publish the strongest cut.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#pricing{background:var(--sky)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{background:var(--bg);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:6px}
+.plan.pro{background:var(--cob);color:#fff}
+.plan h3{font-size:24px;font-stretch:112%}
+.plan .who{color:var(--mute);margin:0}
+.plan.pro .who{color:#d0d7ff}
+.price{font-size:clamp(44px,5vw,60px);font-weight:800;font-stretch:115%;line-height:1;margin:18px 0 4px}
+.price small{font-size:16px;font-weight:500;font-stretch:100%;opacity:.7}
+.plan ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:10px;flex:1}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2.5px solid var(--coral);border-bottom:2.5px solid var(--coral);transform:rotate(-45deg)}
+.tag{align-self:flex-start;background:var(--coral);color:#1a0905;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pricing" class="band">
+  <div class="in">
+    <div class="shead">
+      <h2>Start free. Pay when your team runs more videos.</h2>
+      <p>Every plan includes engagement predictions. Professional comes with a free trial.</p>
+    </div>
+    <div class="plans">
+      <div class="plan"><h3>Starter</h3><p class="who">For individuals and small teams</p><div class="price">$0<small> /month</small></div>
+        <ul><li>5 video analyses a month</li><li>Basic predictions</li><li>Email support</li><li>Community access</li></ul>
+        <a class="btn" href="#start">Get started</a></div>
+      <div class="plan pro"><span class="tag">Most teams pick this</span><h3>Professional</h3><p class="who">For growing marketing teams</p><div class="price">$99<small> /month</small></div>
+        <ul><li>50 video analyses a month</li><li>Advanced predictions</li><li>A/B testing insights</li><li>API access, 1,000 calls</li><li>Priority support</li></ul>
+        <a class="btn solid" href="#start">Start free trial</a></div>
+      <div class="plan"><h3>Enterprise</h3><p class="who">For agencies and large organizations</p><div class="price">$999<small> /month</small></div>
+        <ul><li>Unlimited analyses</li><li>Custom ML models</li><li>Full API access</li><li>Dedicated account manager</li><li>SLA guarantee</li></ul>
+        <a class="btn" href="#start">Contact sales</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,72px)}
+.about .story p{font-size:18px;max-width:38em;margin:20px 0 0}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:40px}
+.vals h3{font-size:19px;font-stretch:108%;margin-bottom:6px}
+.vals p{margin:0;color:var(--mute);font-size:15px}
+.team{display:grid;gap:14px;align-content:start}
+.team h3{font-size:22px;font-stretch:110%;margin-bottom:4px}
+.person{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;background:var(--sky);border-radius:14px;padding:16px}
+.av{width:64px;height:64px;border-radius:50%;background:var(--cob);color:#fff;display:grid;place-items:center;font-weight:800;font-stretch:120%;font-size:20px}
+.person:nth-child(3) .av{background:var(--coral);color:#1a0905}
+.person b{display:block;font-size:17px}.person span{color:var(--mute);font-size:14px;display:block}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.vals{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="band">
+  <div class="in about">
+    <div class="story">
+      <h2>Built by people who were tired of finding out too late.</h2>
+      <p>FrameSense was founded in 2024 by data scientists and marketing veterans. Analytics tools could explain why a video flopped, but only after it went live. We wanted the answer while there was still time to re-edit.</p>
+      <p>Today more than 1,200 marketing teams, from startups to Fortune 500 companies, check their videos with FrameSense before they publish.</p>
+      <div class="vals">
+        <div><h3>Accuracy first</h3><p>Models are retrained continuously on millions of videos so predictions stay reliable.</p></div>
+        <div><h3>Speed matters</h3><p>Analysis takes minutes, not hours, so you can iterate on the same day.</p></div>
+        <div><h3>Customer success</h3><p>Every feature starts from a real problem a customer brought to us.</p></div>
+        <div><h3>Global perspective</h3><p>Over 40 languages supported, with attention to cultural nuance.</p></div>
+      </div>
+    </div>
+    <div class="team">
+      <h3>The team</h3>
+      <div class="person"><div class="av">AC</div><div><b>Alex Chen</b><span>CEO and co-founder</span><span>Former VP of Product at a video analytics company, 10+ years in marketing tech.</span></div></div>
+      <div class="person"><div class="av">SM</div><div><b>Sarah Mitchell</b><span>CTO and co-founder</span><span>PhD in computer vision from Stanford. Led ML teams at Google and Amazon.</span></div></div>
+      <div class="person"><div class="av">JR</div><div><b>James Rodriguez</b><span>Head of AI</span><span>Published deep-learning researcher focused on video understanding and prediction.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#blog{background:var(--sky)}
+.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.post{background:var(--bg);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.post svg{display:block;width:100%;height:130px}
+.post div{padding:18px 18px 22px;display:flex;flex-direction:column;gap:8px}
+.post time{font-size:13px;color:var(--mute)}
+.post h3{font-size:18px;font-stretch:105%;line-height:1.2}
+.post:hover h3{text-decoration:underline}
+@media(max-width:960px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.posts{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="blog" class="band">
+  <div class="in">
+    <div class="shead">
+      <h2>From the blog</h2>
+      <p>Insights on video marketing, AI and content strategy, drawn from what we see across millions of videos.</p>
+    </div>
+    <div class="posts" id="posts"></div>
+  </div>
+</section>
+
+<style>
+#start{background:var(--coral);color:#1a0905}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.cta p{font-size:18px;margin:18px 0 0;max-width:30em}
+.drop{position:relative;border:3px dashed #1a0905;border-radius:18px;min-height:240px;display:grid;place-items:center;text-align:center;padding:28px;background:#ff7656}
+.drop strong{display:block;font-size:22px;font-stretch:112%;margin-bottom:6px}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop:has(input:focus-visible){outline:3px solid #1a0905;outline-offset:4px}
+.drop.on{background:#ffe1d9;border-style:solid}
+@media(max-width:760px){.cta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="start" class="band">
+  <div class="in cta">
+    <div>
+      <h2>Your next video is already on your drive. Find out how it lands.</h2>
+      <p>Five analyses a month are free on the Starter plan. No credit card needed.</p>
+    </div>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="video/*" aria-label="Choose a video file to analyze">
+      <span id="dropTxt"><strong>Drop a draft cut here</strong>MP4, MOV or WebM, or click to choose a file</span>
+    </label>
+  </div>
+</section>
+
+<style>
+footer{background:#0d1233;color:#c9cef0}
+.fg{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+footer .logo{color:#fff}
+footer p{max-width:28em;font-size:15px}
+footer h4{color:#fff;margin:0 0 12px;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a{text-decoration:none;font-size:15px}
+footer a:hover{color:#fff;text-decoration:underline}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #2a3166;margin-top:48px;padding-top:22px;font-size:14px}
+.fb div{display:flex;gap:18px}
+@media(max-width:760px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="band">
+  <div class="in">
+    <div class="fg">
+      <div><a class="logo" href="#hero"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" width="28" height="28"><path d="M2 9V2h7M19 2h7v7M26 19v7h-7M9 26H2v-7"/><circle cx="14" cy="14" r="4" fill="#ff5b3a" stroke="none"/></svg>FrameSense</a>
+        <p>AI video intelligence for marketing teams. Predict engagement, fix the weak moments and publish with confidence.</p></div>
+      <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#features">API docs</a></li><li><a href="#blog">Changelog</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#blog">Blog</a></li><li><a href="#about">Careers</a></li><li><a href="#start">Contact</a></li></ul></div>
+      <div><h4>Resources</h4><ul><li><a href="#how">Help center</a></li><li><a href="#blog">Community</a></li><li><a href="#hero">Status</a></li><li><a href="#hero">Legal</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 FrameSense, Inc. All rights reserved.</span><div><a href="#hero">Twitter</a><a href="#hero">LinkedIn</a><a href="#hero">GitHub</a></div></div>
+  </div>
+</footer>
+
+<script>
+{
+const D=30;
+const shots=[
+  {s:0,e:4,n:'Product close-up',c:'#0f8f8a',note:'Strong hook. Motion in the first second keeps 92% of viewers past 0:03.'},
+  {s:4,e:11,n:'Wide landscape pan',c:'#8b9892',note:'Biggest predicted drop: seven seconds with no subject on screen.',fix:'Suggestion: trim to 3 seconds, or open on the product moving through frame.'},
+  {s:11,e:18,n:'Hands-on demo',c:'#ff8a78',note:'Viewers who stay this long mostly keep watching. A face on screen steadies retention.'},
+  {s:18,e:24,n:'Feature callouts',c:'#2a3a8f',note:'Detected: product and three lines of on-screen text, each readable for about 2 seconds.',fix:'Suggestion: burn in captions. Most feed viewers watch with the sound off.'},
+  {s:24,e:30,n:'End card',c:'#3355ff',note:'The call to action appears at 0:26, after more than half of viewers have already left.',fix:'Suggestion: add a lower-third CTA at 0:08 and keep the end card.'}
+];
+const base=[[0,100],[3,92],[5,88],[7,83],[9,76],[11,67],[13,60],[15,57],[18,54],[21,51],[24,47],[27,44],[30,41]];
+const better=[[0,100],[3,95],[5,92],[7,90],[9,87],[11,84],[13,81],[15,79],[18,76],[21,73],[24,71],[27,68],[30,66]];
+const at=(p,t)=>{for(let i=1;i<p.length;i++){if(t<=p[i][0]){const[a,ya]=p[i-1],[b,yb]=p[i],u=(t-a)/(b-a),k=(1-Math.cos(u*Math.PI))/2;return ya+(yb-ya)*k}}return p[p.length-1][1]};
+const $=id=>document.getElementById(id);
+const svg=$('curve'),scrub=$('scrub'),ph=$('ph');
+let t=12,fixed=false,playing=false,last=0;
+
+$('strip').innerHTML=shots.map(s=>`<div style="flex:${s.e-s.s};background:linear-gradient(135deg,${s.c},${s.c}cc)">${s.n}</div>`).join('');
+
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight,top=24,bot=8,lo=30;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const x=s=>s/D*W,y=r=>top+(100-r)/(100-lo)*(H-top-bot);
+  const path=p=>{let d='';for(let s=0;s<=D;s+=0.25)d+=(s?'L':'M')+x(s).toFixed(1)+' '+y(at(p,s)).toFixed(1);return d};
+  let o='<defs><linearGradient id="af" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f86ff" stop-opacity=".55"/><stop offset="1" stop-color="#6f86ff" stop-opacity="0"/></linearGradient></defs>';
+  for(let s=0;s<=D;s++){const big=s%5===0;o+=`<line x1="${x(s)}" x2="${x(s)}" y1="${big?2:8}" y2="14" stroke="#5563c9" stroke-width="1"/>`;if(big&&s<D&&(W>480||s%10===0))o+=`<text x="${x(s)+4}" y="12" fill="#8f99e6" font-size="12" font-family="Archivo">0:${String(s).padStart(2,'0')}</text>`}
+  [100,75,50].forEach(r=>{o+=`<line x1="0" x2="${W}" y1="${y(r)}" y2="${y(r)}" stroke="#25307a" stroke-dasharray="3 5"/><text x="${W-4}" y="${y(r)-5}" text-anchor="end" fill="#8f99e6" font-size="12" font-family="Archivo">${r}%</text>`});
+  const main=fixed?better:base;
+  o+=`<path d="${path(main)} L${W} ${H} L0 ${H}Z" fill="url(#af)"/>`;
+  if(fixed)o+=`<path d="${path(base)}" fill="none" stroke="#8f99e6" stroke-width="2" stroke-dasharray="5 5"/>`;
+  o+=`<path d="${path(main)}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`;
+  if(!fixed){
+    const m=[[3,'Hook holds',0],[11,'Drop: slow pan',1],[26,'CTA too late',1]];
+    m.forEach(([s,l,bad])=>{const cx=x(s),cy=y(at(base,s));o+=`<circle cx="${cx}" cy="${cy}" r="7" fill="${bad?'#ff5b3a':'#0b1240'}" stroke="${bad?'#0b1240':'#fff'}" stroke-width="3"/>`;if(W>560)o+=`<text x="${cx+(s>20?-12:12)}" y="${cy+(bad?24:-12)}" text-anchor="${s>20?'end':'start'}" fill="${bad?'#ffb3a3':'#fff'}" font-size="13" font-weight="600" font-family="Archivo">${l}</text>`});
+  }else if(W>560){o+=`<text x="${x(30)-8}" y="${y(66)-12}" text-anchor="end" fill="#fff" font-size="13" font-weight="600" font-family="Archivo">With suggestions: 66% finish</text>`}
+  svg.innerHTML=o;
+}
+const tcode=s=>{const sec=Math.floor(s),f=Math.floor((s-sec)*25);return `00:${String(sec).padStart(2,'0')}:${String(f).padStart(2,'0')}`};
+function update(){
+  ph.style.left=(t/D*100)+'%';
+  const i=Math.min(shots.length-1,shots.findIndex(s=>t<s.e)<0?shots.length-1:shots.findIndex(s=>t<s.e)),sh=shots[i];
+  $('tc').textContent=tcode(t);$('tcTop').textContent=tcode(t);
+  $('pct').textContent=Math.round(at(fixed?better:base,t))+'%';
+  $('shotName').textContent=sh.n;$('shotLbl').textContent=`Shot ${i+1} of ${shots.length}: ${sh.n}`;
+  const n=$('note');n.textContent=sh.note;
+  if(sh.fix&&!fixed){const f=document.createElement('span');f.className='fix';f.textContent=sh.fix;n.appendChild(f)}
+  if(fixed&&sh.fix){const f=document.createElement('span');f.className='fix';f.textContent='Applied. '+sh.fix.replace('Suggestion: ','');n.appendChild(f)}
+  document.querySelectorAll('#frame [data-s]').forEach(g=>g.style.display=+g.dataset.s===i?'':'none');
+}
+scrub.addEventListener('input',()=>{t=+scrub.value;update()});
+function tick(ts){if(!playing)return;if(last)t+=(ts-last)/1000;last=ts;if(t>=D)t=0;scrub.value=t;update();requestAnimationFrame(tick)}
+$('play').addEventListener('click',e=>{playing=!playing;e.currentTarget.setAttribute('aria-pressed',playing);e.currentTarget.textContent=playing?'Pause':'Play';last=0;if(playing)requestAnimationFrame(tick)});
+$('fixBtn').addEventListener('click',e=>{fixed=!fixed;e.currentTarget.setAttribute('aria-pressed',fixed);e.currentTarget.textContent=fixed?'Show original cut':'Apply 3 suggestions';draw();update()});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+draw();update();
+
+const posts=[
+  {d:'December 8, 2026',r:5,t:'How AI is changing video marketing in 2026',c:'#2140ff',p:'M0 30 C60 40 120 90 200 100 S320 110 400 112'},
+  {d:'December 5, 2026',r:7,t:'5 signs your video will go viral, before you publish',c:'#ff5b3a',p:'M0 110 C80 100 160 70 240 50 S360 20 400 14'},
+  {d:'November 28, 2026',r:4,t:'Optimizing video for TikTok vs YouTube: a data-driven approach',c:'#0f8f8a',p:'M0 40 C90 60 150 30 220 70 S340 60 400 90'},
+  {d:'November 22, 2026',r:6,t:'The science of video engagement: what makes viewers stay?',c:'#0b1240',p:'M0 20 C100 24 160 40 240 46 S350 54 400 56'}
+];
+$('posts').innerHTML=posts.map(p=>`<a class="post" href="#blog"><svg viewBox="0 0 400 130" preserveAspectRatio="none"><rect width="400" height="130" fill="${p.c}"/><path d="${p.p} V130 H0Z" fill="#fff" opacity=".14"/><path d="${p.p}" fill="none" stroke="#fff" stroke-width="4"/></svg><div><time>${p.d}, ${p.r} min read</time><h3>${p.t}</h3></div></a>`).join('');
+
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;$('drop').classList.add('on');const d=$('dropTxt');d.textContent='';const s=document.createElement('strong');s.textContent=f.name;d.append(s,'Ready to analyze. Start your free trial to get the full prediction.')});
+}
+</script>
+</body>
+</html>
